@@ -5,6 +5,8 @@ liam:~/tutorial> mkdir build
 liam:~/tutorial> cd build
 ```
 
+To run `cmake` in a a new build directory, pass it the path to the source code you want to build. For this tutorial, pass it the path to `Part1/`. This is going to initialize this new directory as a build directory for `Part1/`.
+
 
 ```console
 liam:~/tutorial/build> ls
@@ -21,6 +23,8 @@ liam:~/tutorial/build> cmake ../Part1
 liam:~/tutorial/build> ls
 CMakeCache.txt  CMakeFiles  cmake_install.cmake  Makefile
 ```
+Running `cmake` initializes `build/` as the build directory for the source code in `Part1/`.
+
 ```console
 liam:~/tutorial/build$ make
 Scanning dependencies of target hello_world
