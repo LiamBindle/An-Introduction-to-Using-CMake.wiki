@@ -22,7 +22,7 @@ Copyright (C) 1985-2017 Intel Corporation.  All rights reserved.
 These are the only environment variables that CMake needs, and now, you're ready to start building software with CMake.
 
 ## Compiling a simple program
-For this tutorial, we're going to compile a simple "Hello, World!" program whose source code is in `Part1/`. To begin, create a build directory. This directory is where CMake and your compilers are going to put the files that they generate. **You build directory should always be a new directory**.
+For this tutorial, we're going to compile a simple "Hello, World!" program whose source code is in `Part1/`. To begin, create a build directory. This directory is where CMake and your compilers are going to put a bunch of files that they generate. **You build directory should always be a new directory**.
 ```console
 liam:~/tutorial> mkdir build
 liam:~/tutorial> cd build
@@ -48,9 +48,14 @@ CMakeCache.txt  CMakeFiles  cmake_install.cmake  Makefile
 
 Notice that after we run `cmake`, what was an empty directory now has files in it. This is because `cmake` has set it up as a build directory for compiling the `Part1/` source code. 
 
-CMake is an *interactive tool* so you should *always read it's outupt* which is short and human-readable. There are two important things to see in the output above:
-- CMake has configured the build to use the `icc` compiler.
-- The configuration finished (i.e. it was successful) and it generated the build files (i.e. the `Makefile`).
+CMake is an **interactive tool** so you should **always read it's outupt** which is short and human-readable. There are two important things to see in the output above:
+- CMake has configured the build to use the `icc` compiler
+- The build's configuration finished (i.e. it succeeded), and CMake generated build files (i.e. the `Makefile`)
+
+This is the extent of what CMake does. It configures a build directory, and once the configuration passes, it generates the `Makefile` that's in `build/`. 
+
+So, why is CMake so nice to use from a user's perspective? During the configuration stage, CMake ran a bunch of checks that all had to pass for the configuration to finish (i.e. succeed). This means that when you compile (the next step), you shouldn't get compiler errors like missing dependencies or include directories 30 minutes into compiling. For a trivial project like "Hello, World!" CMake is probably more trouble than it's worth; but, for _large_ projects, it's really helpful.
+
 
 ```console
 liam:~/tutorial/build$ make
