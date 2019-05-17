@@ -57,7 +57,7 @@ This is the extent of what CMake does. It configures a build directory, and once
 **So, why is CMake so nice to use from a user's perspective?** During the configuration step above, CMake ran checks to ensure everything is configured correctly. Before CMake generates any build files, all these checks needed to pass. This "front-loads" the errors like missing paths so that they don't show up as compiler errors halfway through compiling. When you're compiling large projects, this is really helpful.
 
 
-Now, all that's left to do is compile the program and run it
+Now all that's left to do is compile the program and run it.
 ```console
 liam:~/tutorial/build$ make
 Scanning dependencies of target hello_world
