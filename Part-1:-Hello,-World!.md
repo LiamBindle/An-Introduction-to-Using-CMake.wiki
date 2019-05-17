@@ -54,7 +54,7 @@ CMake is an **interactive tool** so you should **always read it's outupt** which
 
 This is the extent of what CMake does. It configures a build directory, and once the configuration passes, it generates the `Makefile` that's in `build/`. 
 
-So, why is CMake so nice to use from a user's perspective? During the configuration step above, CMake ran a bunch of test and checks to detect any problems. If the configuration passed, so did the checks. This means errors like missing include directories show up during configuration (when you're calling `cmake`), rather than halfway through compiling. FOr a trivial project like "Hello, World!" CMake is probably more trouble than it's worth; but, for _large_ projects, it's really helpful.
+**So, why is CMake so nice to use from a user's perspective?** During the configuration step above, CMake ran a bunch of test and checks to detect any problems. If the configuration passed, so did the checks. This means errors like missing include directories show up during configuration (when you're calling `cmake`), rather than halfway through compiling. For a trivial project like "Hello, World!" CMake is probably more trouble than it's worth; but, for _large_ projects, it's really helpful.
 
 
 ```console
