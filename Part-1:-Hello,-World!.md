@@ -24,7 +24,7 @@ Copyright (C) 1985-2017 Intel Corporation.  All rights reserved.
 Now, you're ready to start using CMake.
 
 ## Compiling a simple program
-To begin, create a build directory. When you build a project, CMake and your compilers generate a bunch of files that are going to be put in this build directory. For this tutorial, we're going to compile a simple "Hello, World!" program in `Part1/`. **You build directory should always be a new directory**.
+For this tutorial, we're going to compile a simple "Hello, World!" program whose source code is in `Part1/`. To begin, create a build directory. This directory is where CMake and your compilers are going to put the files that they generate. **You build directory should always be a new directory**.
 ```console
 liam:~/tutorial> mkdir build
 liam:~/tutorial> cd build
@@ -47,7 +47,8 @@ liam:~/tutorial/build> cmake ../Part1
 liam:~/tutorial/build> ls
 CMakeCache.txt  CMakeFiles  cmake_install.cmake  Makefile
 ```
-First, notice that CMake tells us that 
+
+Notice that after we run `cmake`, what was an empty directory now has files. This is because `cmake` has set it up as a build directory for compiling the source code in `Part1`. There are two files you should know about: `CMakeCache.txt` and `Makefile`. 
 
 
 ```console
