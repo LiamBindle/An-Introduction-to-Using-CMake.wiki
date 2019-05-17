@@ -48,8 +48,11 @@ liam:~/tutorial/build> ls
 CMakeCache.txt  CMakeFiles  cmake_install.cmake  Makefile
 ```
 
-Notice that after we run `cmake`, what was an empty directory now has files. This is because `cmake` has set it up as a build directory for compiling the source code in `Part1`. There are two files you should know about: `CMakeCache.txt` and `Makefile`. 
+Notice that after we run `cmake`, what was an empty directory now has files in it. This is because `cmake` has set it up as a build directory for compiling the `Part1/` source code. 
 
+CMake is an *interactive tool* so you should *always read it's outupt* which is short and human-readable. There are two important things to see in the output above:
+- CMake has configured the build to use the `icc` compiler.
+- The configuration finished (i.e. it was successful) and it generated the build files (i.e. the `Makefile`).
 
 ```console
 liam:~/tutorial/build$ make
