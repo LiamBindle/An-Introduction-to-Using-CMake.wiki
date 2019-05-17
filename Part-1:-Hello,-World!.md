@@ -1,12 +1,36 @@
+**Note**: The terms "compile" and "build" are used interchangeably in this tutorial.
 
-Create a build directory. This is where CMake is going to put files related to your build. **You build directory should always be a new directory**.
+## Choosing which compilers to use
+To tell CMake which compilers you want to use, set the `CC` (C compiler), `CXX` (C++ compiler), and `FC` (Fortran compiler) environment variables. You can set these in your `~/.bashrc` file or on the command line like so
+```
+export CC=icc
+export CXX=icpc
+export FC=ifort
+```
+Setting `CC`, `CXX`, and `FC` in your `~/.bashrc` makes their values persistent, so that the next time you log in, they have the same value. Remember to run `source ~/.bashrc` whenever you modify `~/.bashrc`.
+
+You can check to see if you set them correctly like this
+```console
+liam:~/tutorial> $CC --version
+icc (ICC) 17.0.5 20170817
+Copyright (C) 1985-2017 Intel Corporation.  All rights reserved.
+liam:~/tutorial> $CXX --version
+icpc (ICC) 17.0.5 20170817
+Copyright (C) 1985-2017 Intel Corporation.  All rights reserved.
+liam:~/tutorial> $FC --version
+ifort (IFORT) 17.0.5 20170817
+Copyright (C) 1985-2017 Intel Corporation.  All rights reserved.
+```
+Now, you're ready to start using CMake.
+
+## Compiling a simple program
+To begin, create a build directory. When you build a project, CMake and your compilers generate a bunch of files that are going to be put in this build directory. For this tutorial, we're going to compile a simple "Hello, World!" program in `Part1/`. **You build directory should always be a new directory**.
 ```console
 liam:~/tutorial> mkdir build
 liam:~/tutorial> cd build
 ```
 
-To run `cmake` in a a new build directory, pass it the path to the source code you want to build. For this tutorial, pass it the path to `Part1/`. This is going to initialize this new directory as a build directory for `Part1/`.
-
+To initialize this new directory as a build directory, run `cmake` and pass it the path to `Part1/`.
 
 ```console
 liam:~/tutorial/build> ls
@@ -23,7 +47,8 @@ liam:~/tutorial/build> cmake ../Part1
 liam:~/tutorial/build> ls
 CMakeCache.txt  CMakeFiles  cmake_install.cmake  Makefile
 ```
-Running `cmake` initializes `build/` as the build directory for the source code in `Part1/`.
+First, notice that CMake tells us that 
+
 
 ```console
 liam:~/tutorial/build$ make
