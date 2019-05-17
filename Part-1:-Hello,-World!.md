@@ -57,7 +57,7 @@ This is the extent of what CMake does. It configures a build directory, and once
 
 Now all that's left to do is compile the program and run it.
 ```console
-liam:~/tutorial/build$ make
+liam:~/tutorial/build> make
 Scanning dependencies of target hello_world
 [ 50%] Building C object CMakeFiles/hello_world.dir/hello_world.c.o
 [100%] Linking C executable hello_world
