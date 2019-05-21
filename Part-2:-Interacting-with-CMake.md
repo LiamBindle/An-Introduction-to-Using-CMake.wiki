@@ -21,7 +21,7 @@ liam:~/tutorial/build2> ls
 CMakeCache.txt  CMakeFiles
 ```
 
-The output tells us the configuration failed because `VAR1` didn't have a value of `"FOO"`. Also, notice that no build files were generated because the configuration failed. CMake only generates build files (i.e. Makefiles) if the configuration passed.
+The output tells us the configuration failed because `VAR1` didn't have a value of `"FOO"`. Also, notice that no build files were generated because the configuration failed. CMake only generates build files (i.e. Makefiles) if the configuration passes.
 
 To resolve the error, the output tells us to set `VAR1` to "FOO". Variables are set with the `-D` option which has the following syntax
 ```
