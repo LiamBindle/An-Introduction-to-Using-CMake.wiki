@@ -29,7 +29,6 @@ cmake -D<name>=<value> .
 ```
 **Note:** Don't forget the trailing "`.`" (the path to your build directory).
 
-So,
 ```console
 liam:~/tutorial/build2> cmake -DVAR1=FOO .
 -- Current built type: Release
