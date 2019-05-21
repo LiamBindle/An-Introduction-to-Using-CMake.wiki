@@ -46,7 +46,7 @@ CMake Error at CMakeLists.txt:25 (message):
 See also "/data10/bindle/tutorial/build2/CMakeFiles/CMakeOutput.log".
 ```
 
-Now the output tells us that `VAR1` is set correctly but now the configuration is failing because `VAR2` needs a value of `BAR`.
+Now the output tells us that `VAR1` is set correctly but that the configuration is failing because `VAR2` needs a value of `BAR`.
 
 ```console
 liam:~/tutorial/build2> cmake -DVAR2=BAR .
