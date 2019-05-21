@@ -1,3 +1,5 @@
+Create and initialize a new build directory called `build2/`. The source code for this tutorial is `Part2/`. I set this project up so that you have to set the variable `FOO` equal to "`BAR`".  
+
 ```console
 liam:~/tutorial/build2> cmake ../Part2
 -- The C compiler identification is Intel 17.0.5.20170817
@@ -14,7 +16,11 @@ CMake Error at CMakeLists.txt:17 (message):
 
 
 -- Configuring incomplete, errors occurred!
+liam:~/tutorial/build2> ls
+CMakeCache.txt  CMakeFiles
 ```
+
+The output tells us that because the variable `FOO` didn't have a value of "`BAR`", the configuration failed. Also, notice that because the configuration failed no build files were generated (i.e. no Makefiles were created). CMake only generates build files if the configuration passed.
 
 ```console
 liam:~/tutorial/build2> cmake -DFOO=BAR .
