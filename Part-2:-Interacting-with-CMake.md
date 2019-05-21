@@ -1,3 +1,4 @@
+## Setting configuration variables in CMake
 Create and initialize a new build directory called `build2/`. The source code for this tutorial is `Part2/`. I set this project up so that you have to set some variables for the configuration to pass.
 
 ```console
@@ -74,7 +75,7 @@ CMakeCache.txt  CMakeFiles  cmake_install.cmake  Makefile  part2
 liam:~/tutorial/build2> ./part2
 Hello Part 2!
 ```
-
+## Setting `CMAKE_BUILD_TYPE` to build for debugging
 ```console
 liam:~/tutorial/build2> cmake .
 -- Current built type: Release       
