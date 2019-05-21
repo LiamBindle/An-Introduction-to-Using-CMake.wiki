@@ -82,6 +82,9 @@ In practice, the general workflow of building software with `cmake` is
 3. Compile
 
 ## Setting `CMAKE_BUILD_TYPE` to build for debugging
+
+Now, lets use variables to do something useful. Rerun `cmake` to reprint the state of the build's configuration.
+
 ```console
 liam:~/tutorial/build2> cmake .
 -- Current built type: Release       
@@ -92,6 +95,8 @@ liam:~/tutorial/build2> cmake .
 -- Build files have been written to: /data10/bindle/tutorial/build
 ```
 
+The output says the current build type is "`Release`". The variable `CMAKE_BUILD_TYPE` specifies whether the code should be optimized (`CMAKE_BUILD_TYPE=Release`) or built for debugging (`CMAKE_BUILD_TYPE=Debug`). Build `Part2` for debugging. Check that the resulting executable says it was built for debugging.
+
 ```console
 liam:~/tutorial/build2> cmake -DCMAKE_BUILD_TYPE=Debug .
 -- Current built type: Debug       
@@ -100,9 +105,6 @@ liam:~/tutorial/build2> cmake -DCMAKE_BUILD_TYPE=Debug .
 -- Configuring done
 -- Generating done 
 -- Build files have been written to: /data10/bindle/tutorial/build
-```
-
-```console
 liam:~/tutorial/build2> make
 Scanning dependencies of target part2 
 [ 50%] Building C object CMakeFiles/part2.dir/part2.c.o 
