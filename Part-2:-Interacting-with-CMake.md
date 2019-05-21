@@ -81,7 +81,7 @@ In practice, the general workflow of building software with `cmake` is
 2. Run `cmake` until you successfully configure the build
 3. Compile
 
-## Setting `CMAKE_BUILD_TYPE` to build for debugging
+## Build for debugging
 
 Now, lets use variables to do something useful. Rerun `cmake` to reprint the state of the build's configuration.
 
