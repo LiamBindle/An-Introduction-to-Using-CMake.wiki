@@ -1,11 +1,14 @@
 ## Choosing which compilers to use
-To tell CMake which compilers you want to use, set the `CC`, `CXX`, and `FC` variables in your shell. `CC` is the C compiler you want to use, and similarly, `CXX` for C++ and `FC` for Fortran. You can set these in your `~/.bashrc` file or on the command line like so
+To get CMake to use a specific compiler, set the `CC`, `CXX`, and `FC` environment variables. The `CC` variable is the name of or path to your C compiler. `CXX` is for your C++ compiler, and `FC` for your Fortran compiler. These can be set in your `~/.bashrc` or on the command line like so
+
 ```
 export CC=icc
 export CXX=icpc
 export FC=ifort
 ```
-Setting `CC`, `CXX`, and `FC` in your `~/.bashrc` makes their values persistent, so that the next time you log in, they have the same value. Remember to run `source ~/.bashrc` whenever you modify `~/.bashrc`. You can check to see if they are set like so
+
+The advantage of setting these in your `~/.bashrc`  is that they will automatically set whenever you log in. Remember to run `~/.bashrc` whenever you modify `~/.bashrc`. You can check that these variables are set with the following
+
 ```console
 liam:~/tutorial> $CC --version
 icc (ICC) 17.0.5 20170817
@@ -17,7 +20,8 @@ liam:~/tutorial> $FC --version
 ifort (IFORT) 17.0.5 20170817
 Copyright (C) 1985-2017 Intel Corporation.  All rights reserved.
 ```
-These are the only environment variables that CMake needs, and now, you're ready to start building software with CMake.
+
+Now that these are set, you're ready to start building software with CMake.
 
 ## Compiling a simple program
 For this tutorial, we're going to compile a simple "Hello, World!" program whose source code is in `Part1/`. To begin, create a build directory. This directory is where CMake and your compilers are going to put a bunch of files that they generate. **You build directory should always be a new directory**.
