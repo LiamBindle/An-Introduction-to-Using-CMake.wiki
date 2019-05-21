@@ -51,8 +51,7 @@ Now the output tells us that `VAR1` is set correctly but now the configuration i
 In practice, this is the general workflow of building software with `cmake`:
 1. Create and initialize a build directory
 2. Run `cmake` until you successfully configure the build
-3. Run `cmake` one last time to make sure everything looks okay
-4. Compile
+3. Compile
 
 So, call `cmake` again and set `VAR2` to `BAR`.
 
