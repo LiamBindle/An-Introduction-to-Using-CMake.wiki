@@ -75,6 +75,12 @@ CMakeCache.txt  CMakeFiles  cmake_install.cmake  Makefile  part2
 liam:~/tutorial/build2> ./part2
 Hello Part 2!
 ```
+
+In practice, the general workflow of building software with `cmake` is
+1. Create and initialize a build directory
+2. Run `cmake` until you successfully configure the build
+3. Compile
+
 ## Setting `CMAKE_BUILD_TYPE` to build for debugging
 ```console
 liam:~/tutorial/build2> cmake .
@@ -106,9 +112,3 @@ liam:~/tutorial/build2> ./part2
 Hello Part 2! 
 This executable was built for debugging!
 ```
-
-
-In practice, this is the general workflow of building software with `cmake`:
-1. Create and initialize a build directory
-2. Run `cmake` until you successfully configure the build
-3. Compile
