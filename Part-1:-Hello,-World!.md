@@ -1,5 +1,5 @@
 ## Choosing which compilers to use
-To tell CMake which compilers you want to use, set the `CC`, `CXX`, and `FC` variables in your shell. `CC` is the C compiler that you want to use, and similarly, `CXX` for C++ and `FC` for Fortran. You can set these in your `~/.bashrc` file or on the command line like so
+To tell CMake which compilers you want to use, set the `CC`, `CXX`, and `FC` variables in your shell. `CC` is the C compiler you want to use, and similarly, `CXX` for C++ and `FC` for Fortran. You can set these in your `~/.bashrc` file or on the command line like so
 ```
 export CC=icc
 export CXX=icpc
