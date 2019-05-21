@@ -45,6 +45,11 @@ Scanning dependencies of target part3
 [ 50%] Building C object CMakeFiles/part3.dir/part3.c.o 
 [100%] Linking C executable part3 
 [100%] Built target part3
+liam:~/tutorial/build3> ls
+CMakeCache.txt  CMakeFiles  cmake_install.cmake  Makefile  part3
+liam:~/tutorial/build3> ./part3
+Hello Part 3! 
+NetCDF is linked in this executable!
 ```
 
 ### Useful commands
