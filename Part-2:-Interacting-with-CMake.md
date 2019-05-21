@@ -61,7 +61,7 @@ liam:~/tutorial/build2> ls
 CMakeCache.txt  CMakeFiles  cmake_install.cmake  Makefile
 ```
 
-Now the output tells us the configuration finished and build files were generated.
+Now the output tells us that the configuration finished, and we can see that the build files were created. Now compile and run the `part2` executable.
 
 ```console
 liam:~/tutorial/build2> make
