@@ -49,20 +49,19 @@ liam:~/tutorial/build> ls
 CMakeCache.txt  CMakeFiles  cmake_install.cmake  Makefile
 ```
 
-Notice that after running `cmake`, the directory has files in it. This is because `cmake` has now set it up as a build directory for compiling the source code in `Part1/`.
+Notice that after running `cmake` the directory has files in it. This is because `cmake` set the directory up as a build directory. CMake's state is persistent (data is saved to `CMakeCache.txt`), so you can run `cmake` repeatedly. Run `cmake` again to reprint the status of the build configuration.
 
----
+```console
+liam:~/tutorial/build> cmake .
+-- Configuring done 
+-- Generating done 
+-- Build files have been written to: /data10/bindle/tutorial/build1
+```
 
-CMake is an **interactive tool** so you should **always read it's outupt** which is short and human-readable. There are two important things to see in the output above:
-- CMake has configured the build to use the `icc` compiler
-- The build's configuration finished (i.e. it succeeded), and CMake generated build files (i.e. the `Makefile`)
+The output of `cmake` tells us that the configuration finished (i.e. succeeded) and the build files (i.e. the Makefiles) were written to our build directory. 
 
-This is the extent of what CMake does. It configures a build directory, and once the configuration passes, it generates the `Makefile` that's in `build/`. 
+Now that the build files exist, run `make` to compile and then `./part1` to run the resulting executable.
 
-**So, why is CMake so nice to use from a user's perspective?** During the configuration step above, CMake ran checks to ensure everything is configured correctly. Before CMake generates any build files, all these checks needed to pass. This "front-loads" the errors like missing paths so that they don't show up as compiler errors halfway through compiling. When you're compiling large projects, this is really helpful.
-
-
-Now all that's left to do is compile the program and run it.
 ```console
 liam:~/tutorial/build> make
 Scanning dependencies of target hello_world
