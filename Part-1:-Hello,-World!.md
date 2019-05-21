@@ -49,7 +49,7 @@ liam:~/tutorial/build> ls
 CMakeCache.txt  CMakeFiles  cmake_install.cmake  Makefile
 ```
 
-Notice that after running `cmake` the directory has files in it. This is because `cmake` set the directory up as a build directory. CMake's state is persistent (variables are stored in `CMakeCache.txt`), so you can run `cmake` repeatedly. Run `cmake` again to reprint the status of the build configuration.
+Notice that after running `cmake` the directory has files in it. This is because `cmake` set the directory up as a build directory. CMake's state is persistent (variables are stored in `CMakeCache.txt`), so you can run `cmake` repeatedly. Run `cmake` again to reprint the status of the build configuration. Note: now that the current working directory is a build directory, you can pass "`.`" the last argument to `cmake`.
 
 ```console
 liam:~/tutorial/build> cmake .
