@@ -24,13 +24,14 @@ Copyright (C) 1985-2017 Intel Corporation.  All rights reserved.
 Now that these are set, you're ready to start building software with CMake.
 
 ## Compiling a simple program
-For this tutorial, we're going to compile a simple "Hello, World!" program whose source code is in `Part1/`. To begin, create a build directory. This directory is where CMake and your compilers are going to put a bunch of files that they generate. **You build directory should always be a new directory**.
+For this tutorial we are going to compile a simple "Hello, World!" program. The source code for this is in `Part1/`. To begin, create a build directory. This is where CMake and your compilers are going to put files related to your build. **Your build directory should always be a new directory**.
+
 ```console
 liam:~/tutorial> mkdir build
 liam:~/tutorial> cd build
 ```
 
-To initialize this new directory as a build directory, run `cmake` and pass it the path to `Part1/`.
+To initialize this new directory as a build directory, run `cmake` and pass it the path to the source code (i.e. the path to `Part1/`).
 
 ```console
 liam:~/tutorial/build> ls
@@ -48,7 +49,9 @@ liam:~/tutorial/build> ls
 CMakeCache.txt  CMakeFiles  cmake_install.cmake  Makefile
 ```
 
-Notice that after we run `cmake`, what was an empty directory now has files in it. This is because `cmake` has set it up as a build directory for compiling the `Part1/` source code. 
+Notice that after running `cmake`, the directory has files in it. This is because `cmake` has now set it up as a build directory for compiling the source code in `Part1/`.
+
+---
 
 CMake is an **interactive tool** so you should **always read it's outupt** which is short and human-readable. There are two important things to see in the output above:
 - CMake has configured the build to use the `icc` compiler
