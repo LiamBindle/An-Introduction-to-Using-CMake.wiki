@@ -1,43 +1,76 @@
-Create and initialize a new build directory called `build2/`. The source code for this tutorial is `Part2/`. I set this project up so that you have to set the variable `FOO` equal to "`BAR`".  
+Create and initialize a new build directory called `build2/`. The source code for this tutorial is `Part2/`. I set this project up so that you have to set some variables for the configuration to pass.
 
 ```console
 liam:~/tutorial/build2> cmake ../Part2
--- The C compiler identification is Intel 17.0.5.20170817
+-- The C compiler identification is Intel 17.0.5.20170817 
 -- Check for working C compiler: /software/parallel_studio_xe_2017_update5/bin/icc 
 -- Check for working C compiler: /software/parallel_studio_xe_2017_update5/bin/icc -- works 
 -- Detecting C compiler ABI info 
 -- Detecting C compiler ABI info - done 
 -- Current built type: Release
--- The current value of FOO is ""
-CMake Error at CMakeLists.txt:17 (message):  
-  You haven't set CMake variable FOO to BAR. 
+-- The current value of VAR1 is ""
+CMake Error at CMakeLists.txt:17 (message):
+  You haven't set CMake variable VAR1 to FOO.
 
-      Set FOO to "BAR"
+      Set VAR1 to "FOO"
 
 
 -- Configuring incomplete, errors occurred!
+See also "/data10/bindle/tutorial/build2/CMakeFiles/CMakeOutput.log".
 liam:~/tutorial/build2> ls
 CMakeCache.txt  CMakeFiles
 ```
 
-The output tells us that because the variable `FOO` didn't have a value of "`BAR`", the configuration failed. Also, notice that because the configuration failed no build files were generated (i.e. no Makefiles were created). CMake only generates build files if the configuration passed.
+The output tells us the configuration failed because `VAR1` didn't have a value of `"FOO"`. Also, notice that no build files were generated because the configuration failed. CMake only generates build files (i.e. Makefiles) if the configuration passed.
+
+To resolve the error, the output tells us to set `VAR1` to "FOO". Variables are set with the `-D` option which has the following syntax
+```
+cmake -D<name>=<value> .
+```
+**Note:** Don't forget the trailing "`.`" (the path to your build directory).
+
+So,
+```console
+liam:~/tutorial/build2> cmake -DVAR1=FOO .
+-- Current built type: Release
+-- The current value of VAR1 is "FOO"
+-- VAR1 is set correctly!
+-- The current value of VAR2 is ""
+CMake Error at CMakeLists.txt:25 (message):
+  You haven't set CMake variable VAR2 to BAR.
+
+      Set VAR2 to "BAR"
+
+
+-- Configuring incomplete, errors occurred!
+See also "/data10/bindle/tutorial/build2/CMakeFiles/CMakeOutput.log".
+```
+
+Now the output tells us that `VAR1` is set correctly but now the configuration is failing because `VAR2` needs a value of `BAR`. 
+
+In practice, this is the general workflow of building software with `cmake`:
+1. Create and initialize a build directory
+2. Run `cmake` until you successfully configure the build
+3. Run `cmake` one last time to make sure everything looks okay
+4. Compile
+
+So, call `cmake` again and set `VAR2` to `BAR`.
 
 ```console
-liam:~/tutorial/build2> cmake -DFOO=BAR .
--- Current built type: Release       
--- The current value of FOO is "BAR" 
--- FOO was set correctly!
+liam:~/tutorial/build2> cmake -DVAR2=BAR .
+-- Current built type: Release        
+-- The current value of VAR1 is "FOO" 
+-- VAR1 is set correctly!
+-- The current value of VAR2 is "BAR"
+-- VAR2 is set correctly!
 -- Configuring done 
 -- Generating done
--- Build files have been written to: /data10/bindle/tutorial/build
-liam:~/tutorial/build2> cmake .
--- Current built type: Release       
--- The current value of FOO is "BAR" 
--- FOO was set correctly!
--- Configuring done 
--- Generating done
--- Build files have been written to: /data10/bindle/tutorial/build
+-- Build files have been written to: /data10/bindle/tutorial/build2
+liam:~/tutorial/build2> ls
+CMakeCache.txt  CMakeFiles  cmake_install.cmake  Makefile
 ```
+
+Now the output tells us the configuration finished and build files were generated.
 
 ```console
 liam:~/tutorial/build2> make
