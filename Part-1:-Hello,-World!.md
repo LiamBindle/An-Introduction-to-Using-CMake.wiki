@@ -97,12 +97,12 @@ Scanning dependencies of target hello_world
 [100%] Linking C executable hello_world
 [100%] Built target hello_world
 liam:~/tutorial/build1> ls
-CMakeCache.txt  CMakeFiles  cmake_install.cmake  hello_world  Makefile
-liam:~/tutorial/build1> ./hello_world
+CMakeCache.txt  CMakeFiles  cmake_install.cmake  part1  Makefile
+liam:~/tutorial/build1> ./part1
 Hello, World!
 ```
 
-Congrats! Those are the basics! The next tutorial introduces you to CMake errors, shows you how to modify CMake variables, and gets you to configure a build for debugging.
+That's it for Part 1! The next tutorial introduces you to CMake errors, shows you how to modify CMake variables, and gets you to configure a build for debugging.
 
 ## Summary
 
