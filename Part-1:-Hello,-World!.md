@@ -75,7 +75,7 @@ CMakeCache.txt  CMakeFiles  cmake_install.cmake  Makefile
 
 Notice that after running `cmake` the directory has files in it. This is because `cmake` initialized the directory as a "build directory". Take a look at the `CMakeCache.txt` file. This files stores a bunch of variables that together make up your "build configuration". Whenever `cmake` runs, it loads these variables, updates them, and the writes them back to `CMakeCache.txt`. This means that you can run `cmake` as many times as you like, and each call builds off the last.
 
-Run `cmake` again to reprint the status of your build's configuration. Because the build directory is already initialized, the last argument to `cmake` can be the path to your build directory which is "`.`" .
+Run `cmake` again to reprint the status of your build's configuration. Because the build directory is already initialized, the last argument to `cmake` can be "`.`" (your current directory, i.e., your build directory).
 
 ```console
 liam:~/tutorial/build1> cmake .
