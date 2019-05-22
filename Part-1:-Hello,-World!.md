@@ -26,14 +26,16 @@ Copyright (C) 1985-2017 Intel Corporation.  All rights reserved.
 Now, when `cmake` initializes a new build directory (explained below) it will be configured to use `CC`, `CXX`, and `FC` compilers.
 
 ## Compiling a simple program
-For this tutorial we are going to compile a simple "Hello, World!" program. The source code for this is in `Part1/`. To begin, create a build directory. This is where CMake and your compilers are going to put files related to your build. **Your build directory should always be a new directory**.
+Next, we will configure the build of a simple "Hello, World!" program using CMake. The source code for this program is in `Part1/`.
+
+To begin, create a new directory called `build1` and `cd` into it. This is going to be your build directory.
 
 ```console
-liam:~/tutorial> mkdir build
-liam:~/tutorial> cd build
+liam:~/tutorial> mkdir build1
+liam:~/tutorial> cd build1
 ```
 
-To initialize this new directory as a build directory, run `cmake` and pass it the path to the source code (i.e. the path to `Part1/`).
+A build directory is where CMake and your compilers are going to put files. To initialize a build directory, run `cmake` from inside the directory and pass it the path to the source code. **Always initialize a build directory from an empty directory**.
 
 ```console
 liam:~/tutorial/build> ls
@@ -51,9 +53,9 @@ liam:~/tutorial/build> ls
 CMakeCache.txt  CMakeFiles  cmake_install.cmake  Makefile
 ```
 
-Notice that after running `cmake` the directory has files in it. This is because `cmake` set the directory up as a build directory. CMake's state is persistent (variables are stored in `CMakeCache.txt`), so you can run `cmake` repeatedly. Run `cmake` again to reprint the status of the build configuration. 
+Notice that after running `cmake` the directory has files in it. This is because `cmake` initialized the directory as a build directory.  An important file to take note of is `CMakeCache.txt`. This file stores all the variables that together make up your "build configuration". Every time `cmake` runs, these variables are loaded, updated, and then written back to `CMakeCache.txt`. This means you can run `cmake` as many times as you like, and each call builds off the last. 
 
-**Note:** You can pass "`.`" as the last argument to `cmake` because you are in an existing build directory. This is usually more convenient than the path to the source code.
+Run `cmake` again to reprint the status of your build's configuration. Because the build directory is already initialized, the last argument to `cmake` can be the path to your build directory which is "`.`" (which is more convenient than passing the path to the source code).
 
 ```console
 liam:~/tutorial/build> cmake .
@@ -62,7 +64,7 @@ liam:~/tutorial/build> cmake .
 -- Build files have been written to: /data10/bindle/tutorial/build1
 ```
 
-The output of `cmake` tells us that the configuration finished (i.e. succeeded) and the build files (i.e. the Makefiles) were written to our build directory. 
+The output says that the configuration finished (i.e. succeeded) and the build files were created (i.e. `build1/Makefile`). CMake only generates the build files once the configuration succeeds. In Part 2, the build's configuration will fail initially, and you will see that the `Makefile` isn't generated until the configuration passes.
 
 Now that the build files exist, run `make` to compile and then `./part1` to run the resulting executable.
 
