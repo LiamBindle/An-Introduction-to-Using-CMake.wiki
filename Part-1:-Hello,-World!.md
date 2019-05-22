@@ -8,6 +8,8 @@ This tutorial introduces CMake and gets you to use `cmake` to configure the buil
 
 If you have any comments or suggestions about how I could improve this tutorial, I would really appreciate the feedback! Please send me an email, or [submit an issue](<https://github.com/LiamBindle/Using-CMake-for-Beginners/issues/new>)!
 
+P.S. This is the longest of the three tutorials.
+
 
 
 ## Selecting compilers
