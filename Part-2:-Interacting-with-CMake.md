@@ -1,4 +1,11 @@
-## Setting configuration variables in CMake
+## Learning objectives
+- Learn to set and unset variables
+- User variables to configure a build for debugging
+
+## Setting and unsetting variables with `cmake`
+
+
+
 Create and initialize a new build directory called `build2/`. The source code for this tutorial is `Part2/`. I set this project up so that you have to set some variables for the configuration to pass.
 
 ```console
