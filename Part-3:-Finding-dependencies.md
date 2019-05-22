@@ -1,5 +1,5 @@
-### Learning objectives
-- Learn to specify the location of a dependencies that wasn't found automatically
+## Learning objectives
+- Learn to specify the location of a dependency that wasn't found automatically
 
 ```console
 liam:~/tutorial/build3> cmake ../Part3
