@@ -2,7 +2,7 @@
 
 This tutorial introduces CMake and gets you to use `cmake` to configure a build for a simple program. The objectives of this lesson are to
 
-- Explain how to select the compilers you want CMake to use
+- Explain how to select the compilers you to use
 - Demonstrate what CMake actually does
 - Get you to configure a build with `cmake`
 
