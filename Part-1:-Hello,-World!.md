@@ -29,7 +29,7 @@ ifort (IFORT) 17.0.5 20170817
 Copyright (C) 1985-2017 Intel Corporation.  All rights reserved.
 ```
 
-Now, when `cmake` initializes a new build directory (explained below) it will be configured to use `CC`, `CXX`, and `FC` compilers.
+Now, when `cmake` initializes a new build directory (explained below), that build directory will be configured to use `CC`, `CXX`, and `FC` compilers.
 
 ## Configuring a simple program's build
 Next, we will configure the build of a simple "Hello, World!" program using CMake. The source code for this program is in `Part1/`.
