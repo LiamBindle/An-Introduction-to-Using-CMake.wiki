@@ -1,3 +1,6 @@
+### Learning objectives
+- Learn to specify the location of a dependencies that wasn't found automatically
+
 ```console
 liam:~/tutorial/build3> cmake ../Part3
 -- The C compiler identification is Intel 17.0.5.20170817 
