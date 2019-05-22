@@ -3,7 +3,9 @@
 - Use CMake to configure the build of a simple "Hello, World!" program
 
 ## Selecting which compilers you want to use
-The `CC`, `CXX`, and `FC` environment variables control which compilers CMake uses. Set `CC` to the C compiler, `CXX` to the C++ compiler, and `FC` to the Fortran compiler you want to use. Adding the following to your `~/.bashrc` file will automatically set these variables when you log in to your system.
+The `CC`, `CXX`, and `FC` environment variables control which compilers CMake uses. Set `CC` to the C compiler, `CXX` to the C++ compiler, and `FC` to the Fortran compiler you want to use. 
+
+Adding the following to your `~/.bashrc` file will set these variables automatically when you log in to your system.
 
 ```
 export CC=icc
