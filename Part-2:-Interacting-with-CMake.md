@@ -40,7 +40,7 @@ Variables are set with the `-D` option
 cmake -D<name>="<value>" .
 ```
 
-**Note**: Don't forget the trailing "`.`" (the path to your build directory).
+**Note**: There is no space between the `-D` and the name of the variable. Also, don't forget the trailing "`.`" (the path to your build directory).
 
 If you need to unset a variable (i.e. clear it completely), use the `-U` option
 
