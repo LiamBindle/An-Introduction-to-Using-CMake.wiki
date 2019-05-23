@@ -9,6 +9,7 @@ cmake <path to source code>
 ```
 cmake -D<variable name>="<value>" .
 ```
+**Note**: Set `<value>` to a semicolon-separated list to specify mutliple values.
 #### Unset a variable
 ```
 cmake -U<variable name> .
