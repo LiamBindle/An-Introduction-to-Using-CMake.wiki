@@ -45,7 +45,7 @@ cmake -D<name>="<value>" .
 If you need to unset a variable (i.e. clear it completely), use the `-U` option
 
 ```
-cmake -D<name> .
+cmake -U<name> .
 ```
 
 Set the `VAR1` variable to "`FOO`".
