@@ -37,7 +37,7 @@ The output should say that the configuration failed because the `VAR1` variable 
 Variables are set with the `-D` option
 
 ```
-cmake -D<name>=<value> .
+cmake -D<name>="<value>" .
 ```
 
 **Note**: Don't forget the trailing "`.`" (the path to your build directory).
@@ -124,3 +124,9 @@ Hello Part 2!
 This executable was built for debugging!
 ```
 
+Variables are commonly used for things like setting the build type, specifying an install location, or pointing CMake to a dependency it wasn't able to find automatically. In the next tutorial, I set up the `CMakeLists.txt` so that CMake won't find NetCDF automatically, and you are going to resolve the error.
+
+## Summary
+
+- Set variables with the `-D` option: `cmake -D<name>="<value>" .`
+- The `CMAKE_BUILD_TYPE` variable is used to build for `Release` or `Debug`.
