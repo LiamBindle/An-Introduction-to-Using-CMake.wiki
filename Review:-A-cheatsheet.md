@@ -7,11 +7,11 @@ cmake <path to source code>
 ```
 #### Set a variable
 ```
-cmake -D<var>=<value> .
+cmake -D<variable name>="<value>" .
 ```
 #### Unset a variable
 ```
-cmake -U<var> .
+cmake -U<variable name> .
 ```
 
 ---
