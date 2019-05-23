@@ -42,7 +42,7 @@ Copyright (C) 1985-2017 Intel Corporation.  All rights reserved.
 
 ## Configuring a build with `cmake`
 
-In this section you are going to configure a build with `cmake`. The source code that you are building is in the `Part1/` directory.
+In this section you are going to configure a build with `cmake`. The source code that you are going to build is in the `Part1/` directory.
 
 ### 1. Initialize your build directory
 
