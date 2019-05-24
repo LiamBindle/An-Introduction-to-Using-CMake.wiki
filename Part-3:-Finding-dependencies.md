@@ -124,9 +124,16 @@ NetCDF is linked in this executable!
 - CMake will search the directories specified in `CMAKE_PREFIX_PATH` for files that are used to identify where a dependency is installed
   - **Note**:  CMake actually searches all the paths in `CMAKE_PREFIX_PATH`  **before** any of the paths it searches automatically.
 
-### Useful commands
+## A useful command
 
 Recursively searches all subdirectories for files matching '<pattern>'.
 ```
-find <path to directory to search> -name '<pattern>'
+find -L <directories to search> -name '<pattern>'
+```
+For example
+```console
+liam:~/tutorial/build3> find -L /software/netcdf* -name 'netcdf.h'
+/software/netcdf-4.5.0/include/netcdf.h
+liam:~/tutorial/build3> find -L /software/netcdf* -name 'netcdf.mod'
+/software/netcdf-fortran-4.4.4/include/netcdf.mod
 ```
