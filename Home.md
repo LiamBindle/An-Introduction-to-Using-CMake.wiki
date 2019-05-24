@@ -1,1 +1,1 @@
-Welcome to the Using-CMake-for-Beginners wiki!
+Proceed to Part 1.
