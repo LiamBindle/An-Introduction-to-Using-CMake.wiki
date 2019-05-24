@@ -25,5 +25,3 @@ liam:~/tutorial>
 
 #### [Review: A cheatsheet](https://github.com/LiamBindle/An-Introduction-to-Using-CMake/wiki/Review:-A-cheatsheet)
 - A review of the what you need to know to build software with CMake
-
----
