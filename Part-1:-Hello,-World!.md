@@ -13,7 +13,7 @@ If you have any comments or suggestions about how I could improve this tutorial,
 
 The `CC`, `CXX`, and `FC` environment variables control which compilers CMake uses. `CC`, `CXX`, and `FC` are the C, C++, and Fortran compilers that you want to use.
 
-Add the following to your `~/.bashrc` file so that these variables are set automatically when you log in.
+If you want these variables to be automatically set when you log in, add the following to your `~/.bashrc` file. Replace `icc`, `icpc`, and `ifort` with the compilers that you want to use.
 
 ```
 export CC=icc
