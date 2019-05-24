@@ -10,7 +10,7 @@ This tutorial shows you how to point CMake to a dependency that it failed to fin
 
 When a project has a dependency (e.g. NetCDF), CMake searches your system for that libraries files (i.e. NetCDF's files) that your compilers are going to need when they're compiling the project. If CMake can't find a required dependency's files automatically, it will throw an error saying so. This is an area where CMake shines because how you point CMake to the missing dependency is the same regardless of the dependency or project. Furthermore, when the configuration passes, you confidently know that all of the project's dependencies' file locations are known.
 
-I set up the CMake configuration files in `Part3/` so that CMake won't automatically find NetCDF (I disabled all the paths CMake searches automatically). This tutorial gets you to build the code in `Part3/` so that you can try pointing CMake to a dependency it couldn't find automatically.
+I set up CMake's files in `Part3/` so that CMake won't automatically find NetCDF. To do this I disabled all the paths CMake searches automatically. This tutorial gets you to build the code in `Part3/` so that you can try pointing CMake to a dependency it couldn't find automatically for yourself.
 
 Create and initialize a build directory for the source code in `Part3/` called `build3/`. You should get an error message saying a number of NetCDF files weren't found.
 
