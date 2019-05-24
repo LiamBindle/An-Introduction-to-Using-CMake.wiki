@@ -1,6 +1,6 @@
 ## Objective
 
-This tutorial goes over how you modify variables with `cmake`. The objectives of this tutorial are to 
+This tutorial goes over how you modify variables with the `cmake` command. The objectives of this tutorial are to 
 
 - Explain how to set and unset CMake variables from the command line
 - Configure a build for debugging by setting the `CMAKE_BUILD_TYPE` variable
