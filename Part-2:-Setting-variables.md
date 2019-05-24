@@ -119,6 +119,8 @@ liam:~/tutorial/build2> cmake .
 Read the output. It should say that the current build type is `Release`. Change the build type to `Debug`, recompile, and the run the resulting executable. I'm not going to give the snippet showing the exact commands to use, but if you do it correctly, you should get the following output.
 
 ```console
+         <omitted commands>	
+
 liam:~/tutorial/build2> ./part2
 Hello Part 2! 
 This executable was built for debugging!
