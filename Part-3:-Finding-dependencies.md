@@ -1,13 +1,14 @@
-## Learning objectives
-- Learn to specify the location of a dependency that wasn't found automatically
+## Objectives
 
-## Todo
+This tutorial shows you how to point CMake to a dependency that it failed to find automatically. If you have any suggestions for how I could improve this tutorial, please send me an email or [submit an issue](https://github.com/LiamBindle/Using-CMake-for-Beginners/issues/new)!
 
-In this section, you will learn to point CMake to a dependency that it wasn't able to find automatically. If a dependency like NetCDF is installed in a standard location, CMake will usually find it. If it fails though, you use the `CMAKE_PREFIX_PATH` variable to specify additional directories for CMake to search.
 
-The source code in `Part3/` depends on NetCDF-C, but I setup the `CMakeLists.txt` in this project so that CMake won't NetCDF automatically.
 
-Create and initialize a build directory for the source code in `Part3/`. You should get an error.
+**Note**: For this tutorial, you need NetCDF-C and NetCDF-F.
+
+## Pointing CMake to a dependency that wasn't found
+
+I setup `Part3/` so that CMake shouldn't be able to find NetCDF automatically. Create and initialize a build directory for the source code in `Part3/` called `build3/`. You should get an error message saying a number of NetCDF files weren't found.
 
 ```console
 liam:~/tutorial/build3> cmake ../Part3
@@ -41,10 +42,12 @@ Call Stack (most recent call first):
 
 
 -- Configuring incomplete, errors occurred!
-See also "/data10/bindle/tutorial/build3/CMakeFiles/CMakeOutput.log".
+See also "/stetson-home/bindle/tutorial/build3/CMakeFiles/CMakeOutput.log".
 ```
 
-The error message says that CMake failed to find NetCDF. In CMake, dependencies are found by searching for files that are unique to the library. In this case, CMake failed to find `libnetcdff.so`, `libnetcdf.so`, `netcdf.h`, `netcdf.mod`, and `netcdf.inc`. To point CMake to where it can find these files, use the `CMAKE_PREFIX_PATH` which is a semicolon-separated list of directories that CMake will search. 
+Again, read the output! The error message should say that CMake couldn't find a 5 files related to the NetCDF (which the `Part3/` source code depends on). CMake finds dependencies by searching for files that are unique to the library that is depended on. For NetCDF, these files are `libnetcdff.so`, `libnetcdf.so`, `netcdf.h`, `netcdf.mod`, and `netcdf.inc`, and your error message should say that none of these files were found.
+
+When you get an error message like this, your job is to point CMake to the location of the missing files. Set the `CMAKE_PREFIX_PATH` to a semicolon-separated list of directories that you want CMake to search when it's searching for files.
 
 In practice, if you don't know where the missing files are located on your system, ask your system administrator. For NetCDF, though, we can get this with the `nc-config` and `nf-config` programs. Run `nc-config --prefix` to see where NetCDF-C is installed. Then, list the contents of the `include/` directory.
 
@@ -55,7 +58,7 @@ liam:~/tutorial/build2> ls /software/netcdf-4.5.0
 netcdf.h  netcdf_mem.h  netcdf_meta.h
 ```
 
-The `netcdf.h` file shown in `ls` command above is one of the files CMake said it couldn't find. To point CMake to this file, set `CMAKE_PREFIX_PATH` to this file's location. 
+You should see `netcdf.h` is in the `include/` subdirectory of wherever NetCDF-C is installed. To point CMake to this file, set `CMAKE_PREFIX_PATH` to this file's location.
 
 **Note**: In addition to the paths specified by `CMAKE_PREFIX_PATH`, CMake will also try appending some standard path suffixes like `include/` to each path in `CMAKE_PREFIX_PATH`. Therefore, pointing CMake to `/software/netcdf-4.5.0` or `/software/netcdf-4.5.0/include` should work.
 
@@ -86,12 +89,10 @@ Call Stack (most recent call first):
 
 
 -- Configuring incomplete, errors occurred! 
-See also "/data10/bindle/tutorial/build3/CMakeFiles/CMakeOutput.log".
+See also "/stetson-home/bindle/tutorial/build3/CMakeFiles/CMakeOutput.log".
 ```
 
-Now, the output should say that `libnetcdff.so`, `netcdf.mod`, and `netcdf.inc` are missing. This means that CMake found `netdf.h` and `libnetcdf.so`! You can get the location of your NetCDF-F install with `nf-config --prefix`. 
-
-**Note**: You don't need to specify where NetCDF-C was installed to any longer, so it is perfectly fine to overwrite `CMAKE_PREFIX_PATH`. 
+Now, the output should say that `libnetcdff.so`, `netcdf.mod`, and `netcdf.inc` are missing. This means that CMake found `netdf.h` and `libnetcdf.so`! You can get the location of your NetCDF-F install with `nf-config --prefix`.
 
 ```console
 liam:~/tutorial/build3> nf-config --prefix
@@ -100,8 +101,10 @@ liam:~/tutorial/build3> cmake -DCMAKE_PREFIX_PATH=/software/netcdf-fortran-4.4.4
 -- Found NetCDF: /software/netcdf-fortran-4.4.4/lib/libnetcdff.so   
 -- Configuring done
 -- Generating done 
--- Build files have been written to: /data10/bindle/tutorial/build3
+-- Build files have been written to: /stetson-home/bindle/tutorial/build3
 ```
+
+Finally, compile and run `part3`.
 
 ```console
 liam:~/tutorial/build3> make
@@ -115,6 +118,11 @@ liam:~/tutorial/build3> ./part3
 Hello Part 3! 
 NetCDF is linked in this executable!
 ```
+
+## Summary
+
+- CMake will search the directories specified in `CMAKE_PREFIX_PATH` for files that are used to identify where a dependency is installed
+  - **Note**:  CMake actually searches all the paths in `CMAKE_PREFIX_PATH`  **before** any of the paths it searches automatically.
 
 ### Useful commands
 
