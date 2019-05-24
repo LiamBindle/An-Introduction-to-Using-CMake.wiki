@@ -1,8 +1,8 @@
 ## Before getting started
 Clone this repository and then `cd` into it.
 ```console
-liam:~/> git clone https://github.com/LiamBindle/An-Introduction-to-Using-CMake.git tutorial
-liam:~/> cd tutorial
+liam:~> git clone https://github.com/LiamBindle/An-Introduction-to-Using-CMake.git tutorial
+liam:~> cd tutorial
 liam:~/tutorial> 
 ```
 
