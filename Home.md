@@ -1,4 +1,12 @@
-To start this tutorial, clone this repository and `cd` into it.
+## Before getting started
+Clone this repository and then `cd` into it.
+```console
+liam:~/> git clone https://github.com/LiamBindle/An-Introduction-to-Using-CMake.git tutorial
+liam:~/> cd tutorial
+liam:~/tutorial> 
+```
+
+If you have any suggestions for how I can improve these tutorials, please let me know!
 
 ## [Part 1](https://github.com/LiamBindle/An-Introduction-to-Using-CMake/wiki/Part-1:-Hello,-World!)
 - Selecting compilers
