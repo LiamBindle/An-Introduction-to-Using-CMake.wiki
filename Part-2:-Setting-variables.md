@@ -126,7 +126,7 @@ Hello Part 2!
 This executable was built for debugging!
 ```
 
-Variables are commonly used for things like setting the build type, specifying an install location, or pointing CMake to a dependency it wasn't able to find automatically. In the next tutorial, I set up the `CMakeLists.txt` so that CMake won't find NetCDF automatically, and you are going to resolve the error.
+Variables are commonly used for things like setting the build type, specifying an install location, or pointing CMake to a dependency it wasn't able to find automatically. In the next tutorial, I set up the `CMakeLists.txt` in the `Part3/` source code so that CMake won't find NetCDF automatically, and you are going to resolve the error.
 
 ## Summary
 
