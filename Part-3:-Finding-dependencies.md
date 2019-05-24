@@ -129,7 +129,9 @@ NetCDF is linked in this executable!
 
 ## A useful command
 
-Recursively searches all subdirectories for files matching '<pattern>'.
+This is just a side note, but here is a useful command for finding files on your system. 
+
+_Recursively search subdirectories for files matching '\<pattern\>' and print their paths._
 ```
 find -L <directories to search> -name '<pattern>'
 ```
