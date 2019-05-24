@@ -121,8 +121,7 @@ NetCDF is linked in this executable!
 
 ## Summary
 
-- CMake will search the directories specified in `CMAKE_PREFIX_PATH` for files that are used to identify where a dependency is installed
-  - **Note**:  CMake actually searches all the paths in `CMAKE_PREFIX_PATH`  **before** any of the paths it searches automatically.
+- CMake will search the directories specified in `CMAKE_PREFIX_PATH` for files that are used to identify where a dependency is installedautomatically.
 
 ## A useful command
 
