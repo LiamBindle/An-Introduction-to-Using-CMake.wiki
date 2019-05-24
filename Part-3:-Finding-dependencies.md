@@ -8,7 +8,11 @@ This tutorial shows you how to point CMake to a dependency that it failed to fin
 
 ## Pointing CMake to a dependency that wasn't found
 
-I setup `Part3/` so that CMake shouldn't be able to find NetCDF automatically. Create and initialize a build directory for the source code in `Part3/` called `build3/`. You should get an error message saying a number of NetCDF files weren't found.
+When a project has a dependency (e.g. NetCDF), CMake searches your system for that libraries files (i.e. NetCDF's files) that your compilers are going to need when they're compiling the project. If CMake can't find a required dependency's files automatically, it will throw an error saying so. This is an area where CMake shines because how you point CMake to the missing dependency is the same regardless of the dependency or project. Furthermore, when the configuration passes, you confidently know that all of the project's dependencies' file locations are known.
+
+I set up the CMake configuration files in `Part3/` so that CMake won't automatically find NetCDF (I disabled all the paths CMake searches automatically). This tutorial gets you to build the code in `Part3/` so that you can try pointing CMake to a dependency it couldn't find automatically.
+
+Create and initialize a build directory for the source code in `Part3/` called `build3/`. You should get an error message saying a number of NetCDF files weren't found.
 
 ```console
 liam:~/tutorial/build3> cmake ../Part3
@@ -45,7 +49,7 @@ Call Stack (most recent call first):
 See also "/stetson-home/bindle/tutorial/build3/CMakeFiles/CMakeOutput.log".
 ```
 
-Again, read the output! The error message should say that CMake couldn't find a 5 files related to the NetCDF (which the `Part3/` source code depends on). CMake finds dependencies by searching for files that are unique to the library that is depended on. For NetCDF, these files are `libnetcdff.so`, `libnetcdf.so`, `netcdf.h`, `netcdf.mod`, and `netcdf.inc`, and your error message should say that none of these files were found.
+Again, read the output! The error message should say that CMake couldn't find a 5 files related to the NetCDF (which the `Part3/` source code depends on). CMake is trying to find NetCDF by finding `libnetcdff.so`, `libnetcdf.so`, `netcdf.h`, `netcdf.mod`, and `netcdf.inc`. Your error message should say it couldn't find any of these files.
 
 When you get an error message like this, your job is to point CMake to the location of the missing files. Set the `CMAKE_PREFIX_PATH` to a semicolon-separated list of directories that you want CMake to search when it's searching for files.
 
