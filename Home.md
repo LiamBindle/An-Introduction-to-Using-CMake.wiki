@@ -1,4 +1,4 @@
-This is a three-part tutorial that introduces CMake and goes over the **basics of using the `cmake` command** to build software. The entire tutorial takes about **30-45 minutes to complete**, and by the end of it, you should understand what the `cmake` command does and how to use it. If you have any feedback about how I could improve the tutorials, please let me know! My contact information is at the bottom of each page.
+This is a three-part tutorial that introduces CMake and goes over the **basics of using the `cmake` command** to build software. The entire tutorial takes about **30-45 minutes to complete**, and by the end of it, you should understand what the `cmake` command does and how to use it. If you have any feedback about how I could improve these tutorials, please let me know! My contact information is at the bottom of each page.
 
 
 #### Before you start
