@@ -19,7 +19,7 @@ cmake -U<variable name> .
 
 ### Common variables
 
-| Special variable | Description | Official documentation |
+| Special variable | Description | Docs |
 |---|---|:---:|
 | `CMAKE_BUILD_TYPE` | Specifies whether the compiled binaries should be optimized (`Release`) or built for debugging (`Debug`)| [Here](https://cmake.org/cmake/help/latest/variable/CMAKE_BUILD_TYPE.html) | 
 |`CMAKE_PREFIX_PATH` | Specifies additional paths that CMake will search when looking for dependencies | [Here](https://cmake.org/cmake/help/latest/variable/CMAKE_PREFIX_PATH.html)|
