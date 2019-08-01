@@ -87,7 +87,7 @@ In brief, `cmake` is a Makefile generator. When `cmake` runs, it processes the `
 
 ### 2. Compile
 
-In the previous step, you should have seen that your configuration passed and a Makefile was created in `build1/`. Run `make` to compile the program and then `./part1` to run the built executable.
+In the previous step, you should have seen that your configuration passed and a Makefile was created in `build1/`. Run `make` to compile the program and then `./hello_world` to run the built executable.
 
 ```console
 liam:~/tutorial/build1> make
