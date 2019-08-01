@@ -58,7 +58,7 @@ In practice, if you don't know where the missing files are located on your syste
 ```console
 liam:~/tutorial/build2> nc-config --prefix
 /software/netcdf-4.5.0
-liam:~/tutorial/build2> ls /software/netcdf-4.5.0
+liam:~/tutorial/build2> ls /software/netcdf-4.5.0/include
 netcdf.h  netcdf_mem.h  netcdf_meta.h
 ```
 
