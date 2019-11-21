@@ -66,6 +66,8 @@ You should see `netcdf.h` is in the `include/` subdirectory of wherever NetCDF-C
 
 **Note**: In addition to the paths specified by `CMAKE_PREFIX_PATH`, CMake will also try appending some standard path suffixes like `include/` to each path in `CMAKE_PREFIX_PATH`. Therefore, pointing CMake to `/software/netcdf-4.5.0` or `/software/netcdf-4.5.0/include` should work.
 
+**Note (if the command above errored)**: If NetCDF isn't installed on your machine the command above will give you an error message like `nc-config: command not found`. Assuming you're using Ubunutu, you can quickly install NetCDF with `sudo apt install libnetcdf-dev libnetcdff-dev`.
+
 Run `cmake` and set `CMAKE_PREFIX_PATH` to the where NetCDF-C is installed (i.e. the path given by `nc-config --prefix`).
 
 ```console
